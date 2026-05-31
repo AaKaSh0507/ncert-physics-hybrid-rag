@@ -1,156 +1,175 @@
-# NCERT Physics — Hybrid RAG Application
+<div align="center">
 
-A grounded question-answering application over the **NCERT Class 12 Physics, Part 1**
-textbook. It combines three retrieval strategies — semantic (vector), lexical
-(BM25), and a knowledge graph — fuses them, reranks, and generates answers that
-are **grounded only in retrieved evidence** with **page + section citations**.
-If the document does not support an answer, the app replies exactly:
+# 📘 NCERT Physics — Hybrid RAG
+
+**Grounded question answering over the NCERT Class 12 Physics (Part 1) textbook**, combining
+vector search, BM25 keyword search, and a knowledge graph — with reranking, page/section
+citations, deterministic math, and strict refusal of anything not in the source.
+
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
+![ChromaDB](https://img.shields.io/badge/Vector%20DB-Chroma-5A2EBB)
+![BM25](https://img.shields.io/badge/Keyword-rank__bm25-0A7E8C)
+![NetworkX](https://img.shields.io/badge/Graph-NetworkX-2C5BB4)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+---
+
+## Overview
+
+This is an end-to-end Retrieval-Augmented Generation application that answers physics
+questions **only** from the provided textbook. It is built to behave like a textbook-grounded
+assistant, not a general chatbot: every answer is backed by retrieved evidence with page and
+section citations, calculations are computed deterministically in Python, and any question the
+document cannot support returns a single, explicit refusal:
 
 > This information is not available in the source document.
 
-The system is built to behave like a textbook-grounded assistant, not a general
-chatbot.
+Three complementary retrievers (semantic, lexical, and graph) are fused with Reciprocal Rank
+Fusion and reranked by a cross-encoder, so answers draw on the most relevant passages across
+the whole book.
 
----
+## Key features
+
+- **Hybrid retrieval** — dense vector search (Chroma) + BM25 keyword search (`rank_bm25`) +
+  knowledge-graph traversal (NetworkX), merged with Reciprocal Rank Fusion and a cross-encoder
+  reranker.
+- **Grounded generation** — answers are constrained to retrieved evidence; an out-of-document
+  query is refused rather than answered from parametric knowledge.
+- **Accurate citations** — every answer cites page number and chapter/section, de-duplicated
+  and traceable back to specific chunks.
+- **Deterministic math** — the LLM delegates all arithmetic to a sandboxed calculator tool, so
+  numerical answers (e.g. Coulomb's law) are exact, not hallucinated.
+- **Page/section-aware ingestion** — chunks never cross a page or section boundary, so a
+  citation always points to the right place; formulas and tables are detected and preserved.
+- **Provider-agnostic** — local SentenceTransformers embeddings by default; any
+  OpenAI-compatible LLM (OpenAI, OpenRouter, …) via `.env`, with a local extractive fallback
+  that runs with no API key.
+- **Observability** — the UI surfaces per-retriever hit counts, matched graph concepts, the
+  grounding signal, and per-stage latency for every query.
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    PDF["NCERT Physics PDF"] --> ING["Ingestion (PyMuPDF)<br/>page-aware extraction"]
+    ING --> META["Metadata extraction<br/>chapter · section · formulas · tables"]
+    META --> CHUNK["Chunking<br/>section → page → overlap"]
+    CHUNK --> STORE["chunks.jsonl + chapters.json"]
+
+    STORE --> VEC["Vector DB — Chroma"]
+    STORE --> BM25["Keyword — BM25"]
+    STORE --> GRAPH["Graph — NetworkX/GraphML"]
+
+    Q["User question"] --> HR["Hybrid retriever"]
+    VEC --> HR
+    BM25 --> HR
+    GRAPH --> HR
+
+    HR --> FUSE["RRF fusion + dedup"]
+    FUSE --> RR["Cross-encoder rerank"]
+    RR --> GATE{"Grounding gate"}
+    GATE -- "not grounded" --> REF["Refusal"]
+    GATE -- "grounded" --> GEN["LLM (+ calculator tool)<br/>or extractive fallback"]
+    GEN --> OUT["Answer + citations + evidence + diagnostics"]
+    REF --> OUT
 ```
-PDF → ingestion → page/section-aware chunking → metadata extraction
-        │
-        ├──────────────► Vector DB (Chroma, semantic)
-        ├──────────────► Keyword index (BM25)
-        └──────────────► Graph DB (NetworkX/GraphML)
-                                  │
-                          Hybrid retriever (RRF fusion + dedup)
-                                  │
-                              Reranker (cross-encoder)
-                                  │
-                       LLM / extractive generation
-                                  │
-                     Answer + citations + evidence + diagnostics
-```
 
-Full diagram: [`diagrams/architecture.md`](diagrams/architecture.md).
+Detailed diagram and query walkthrough: [`diagrams/architecture.md`](diagrams/architecture.md).
 
-**Data flow.** Ingestion parses the PDF page by page, detects chapter/section
-headings and formulas, and writes section-tagged, page-accurate chunks to
-`data/processed/chunks.jsonl`. Indexing builds a Chroma vector collection, an
-in-memory BM25 index, and a NetworkX knowledge graph (chapters, sections,
-concepts, formulas, definitions, chunks). At query time the three retrievers run
-independently, their ranked lists are merged with Reciprocal Rank Fusion,
-deduplicated, reranked by a cross-encoder, and the top evidence is passed to the
-generator. A grounding gate decides whether to answer or refuse.
+## Tech stack
 
----
+| Layer | Choice | Why |
+|---|---|---|
+| Ingestion | PyMuPDF | Reliable page-aware text extraction |
+| Vector DB | Chroma (persistent, embedded) | No server to run; metadata filtering |
+| Embeddings | SentenceTransformers `all-MiniLM-L6-v2` | Local, free, fast (OpenAI optional) |
+| Keyword search | `rank_bm25` | Exact-term recall, in-memory, zero-config |
+| Graph | NetworkX + GraphML | Server-free knowledge graph; swappable for Neo4j |
+| Reranker | Cross-encoder `ms-marco-MiniLM-L-6-v2` | Precise (query, passage) scoring |
+| Generation | OpenAI-compatible LLM via `.env` | Pluggable; local extractive fallback |
+| UI | Streamlit | Fast, stable live demo |
 
 ## Repository structure
 
 ```
 use_case_3_hybrid_rag/
-  app/
-    config.py                  environment-driven settings + logging
-    main.py                    RAGPipeline: retrieval -> generation
-    ingestion/   pdf_loader.py  metadata_extractor.py  chunker.py  build_index.py
-    retrieval/   vector_store.py  keyword_search.py  graph_store.py
-                 hybrid_retriever.py  reranker.py  corpus.py
-    generation/  prompt_builder.py  answer_generator.py  citation_formatter.py
-    evaluation/  eval_questions.json  evaluate.py
-    ui/          streamlit_app.py
-  data/raw/                     source PDF goes here
-  data/processed/               generated chunks, graph, vector index
-  diagrams/architecture.md      Mermaid architecture diagram
-  reports/limitations_and_improvements.md
+├── app/
+│   ├── config.py                 # env-driven settings + logging
+│   ├── main.py                   # RAGPipeline: retrieval → generation
+│   ├── ingestion/                # pdf_loader · metadata_extractor · chunker · build_index
+│   ├── retrieval/                # vector_store · keyword_search · graph_store · hybrid_retriever · reranker
+│   ├── generation/               # prompt_builder · answer_generator · citation_formatter · calculator
+│   ├── evaluation/               # eval_questions.json · evaluate.py
+│   └── ui/streamlit_app.py       # live demo
+├── data/raw/                     # source PDF
+├── data/processed/               # generated chunks, graph, vector index
+├── diagrams/architecture.md      # Mermaid architecture
+└── reports/limitations_and_improvements.md
 ```
 
----
-
-## Setup
-
-Requires Python 3.10+.
+## Quickstart
 
 ```bash
-cd use_case_3_hybrid_rag
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+# 1. Clone
+git clone https://github.com/AaKaSh0507/ncert-physics-hybrid-rag.git
+cd ncert-physics-hybrid-rag
+
+# 2. Environment
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                # optional; defaults work out of the box
-```
 
-No API key is required: the app defaults to a local SentenceTransformers
-embedder and a local extractive answerer. To use an LLM for generation, set
-`OPENAI_API_KEY` (and optionally `OPENAI_BASE_URL`, `LLM_MODEL`) in `.env`.
+# 3. Configure (optional — defaults run locally with no API key)
+cp .env.example .env
 
-### Adding the PDF
+# 4. Add the source PDF (if not already present)
+#    -> data/raw/NCERT-Class-12-Physics-Part-1.pdf
 
-Place the source document at:
-
-```
-data/raw/NCERT-Class-12-Physics-Part-1.pdf
-```
-
-(or point `SOURCE_PDF` in `.env` to another path).
-
----
-
-## Ingestion
-
-Build the processed corpus from the PDF:
-
-```bash
+# 5. Build the corpus, then launch
 python -m app.ingestion.build_index
-```
-
-This writes `data/processed/chunks.jsonl`, `chapters.json`, and `corpus_stats.json`.
-Expected output: 8 chapters, 85 sections, ~772 chunks. The vector index and graph
-are built automatically on first query / first app launch from these artifacts.
-
----
-
-## Running the app
-
-```bash
 streamlit run app/ui/streamlit_app.py
 ```
 
-The first launch builds the Chroma vector index and downloads the local
-embedding + reranker models (one-time); subsequent launches are fast. The UI
-shows the answer, citations, retrieved evidence (per-chunk, with scores and
-contributing sources), and retrieval diagnostics with per-stage latency.
+Open http://localhost:8501. The first launch builds the vector index and downloads the local
+models once; later launches are fast.
 
-Command-line alternatives:
+### Using an LLM
+
+Set these in `.env` to switch from the extractive fallback to a hosted LLM (example: OpenRouter):
+
+```ini
+OPENAI_API_KEY=sk-...
+OPENAI_BASE_URL=https://openrouter.ai/api/v1
+LLM_MODEL=openai/gpt-4o-mini
+```
+
+## Usage
 
 ```bash
-# end-to-end answer for one question
+# Full answer (retrieval + grounded generation)
 python -m app.main "State Gauss's law and give one application."
 
-# retrieval only (evidence + diagnostics)
+# Retrieval only (evidence + diagnostics)
 python -m app.retrieval.hybrid_retriever "Explain electromagnetic induction"
 ```
 
-### Sample questions
+**Sample questions** — factual (*"What is Coulomb's law?"*), conceptual (*"Explain
+electromagnetic induction"*), formula (*"Capacitance of a parallel plate capacitor?"*),
+calculation (*"Force between +2 µC and +3 µC charges 0.5 m apart"* → computed exactly),
+comparison (*"Conductors vs insulators?"*), and out-of-document (*"Who won the 1998 cricket
+world cup?"* → refusal).
 
-- *Factual:* "What is Coulomb's law?"
-- *Conceptual:* "Explain the phenomenon of electromagnetic induction."
-- *Formula:* "Give the formula for the capacitance of a parallel plate capacitor."
-- *Comparison:* "What is the difference between conductors and insulators?"
-- *Unsupported:* "Who won the 1998 cricket world cup?" → returns the refusal string.
-
----
-
-## Configuration (`.env`)
+## Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `EMBEDDING_PROVIDER` / `EMBEDDING_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` | semantic embeddings |
-| `OPENAI_API_KEY` | empty | enables LLM generation; empty → extractive fallback |
-| `LLM_MODEL` | `gpt-4o-mini` | generation model |
-| `VECTOR_TOP_K` / `KEYWORD_TOP_K` / `GRAPH_TOP_K` / `FINAL_TOP_K` | 8 / 8 / 8 / 6 | per-retriever and final candidate counts |
-| `RERANK_ENABLED` / `RERANK_MODEL` | `true` / `ms-marco-MiniLM-L-6-v2` | cross-encoder reranking |
-| `GROUNDING_MIN_VECTOR_SIM` | `0.35` | vector-similarity floor for the refusal gate |
-| `GROUNDING_MIN_OVERLAP_RATIO` | `0.6` | query-word overlap fraction for the refusal gate |
-
----
+| `EMBEDDING_PROVIDER` / `EMBEDDING_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` | Semantic embeddings |
+| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `LLM_MODEL` | empty / OpenAI / `gpt-4o-mini` | LLM generation (empty key → extractive) |
+| `VECTOR_TOP_K` · `KEYWORD_TOP_K` · `GRAPH_TOP_K` · `FINAL_TOP_K` | 8 · 8 · 8 · 6 | Per-retriever and final candidate counts |
+| `RERANK_ENABLED` / `RERANK_MODEL` | `true` / `ms-marco-MiniLM-L-6-v2` | Cross-encoder reranking |
+| `GROUNDING_MIN_VECTOR_SIM` / `GROUNDING_MIN_OVERLAP_RATIO` | `0.35` / `0.6` | Refusal-gate thresholds |
 
 ## Evaluation
 
@@ -158,54 +177,31 @@ python -m app.retrieval.hybrid_retriever "Explain electromagnetic induction"
 python -m app.evaluation.evaluate
 ```
 
-Runs `eval_questions.json` (factual, conceptual, formula, comparison, and
-unsupported questions) through the full pipeline and reports, per category:
-decision accuracy (answer vs. correct refusal), retrieval grounding hit-rate
-(expected section/page present in the evidence), citation rate, and mean
-latency. Results are written to `app/evaluation/eval_results.json`.
+Runs a labelled question set (factual, conceptual, formula, comparison, and unsupported) and
+reports, per category: decision accuracy (answer vs. correct refusal), retrieval grounding
+hit-rate, citation rate, and mean latency. Results are written to
+`app/evaluation/eval_results.json`.
 
----
+## Design decisions & trade-offs
 
-## Design trade-offs
+- **Server-free components** (Chroma, in-memory BM25, NetworkX GraphML) for reproducibility and
+  demo stability — no Docker or external services. The graph sits behind an interface, so Neo4j
+  can replace it without touching the retriever.
+- **RRF over score normalization** — fuses incomparable score scales (cosine vs. BM25 vs. graph)
+  using rank position only.
+- **Local-first, LLM-optional** — runs free and offline by default; an LLM is opt-in.
+- **Page-accurate chunking** — exact citations at the cost of some short chunks, mitigated by a
+  small-fragment merge step.
 
-**Server-free components.** Chroma (embedded), in-memory BM25, and a NetworkX
-GraphML graph were chosen over Neo4j / Elasticsearch / a hosted vector DB to keep
-the demo reproducible and stable — no Docker, no services to start. The graph
-layer is isolated behind `GraphStore`, so Neo4j can replace it without touching
-the retriever.
+See [`reports/limitations_and_improvements.md`](reports/limitations_and_improvements.md) for
+limitations (chunking, formula fidelity, graph recall, refusal calibration, latency, cost) and
+the improvement roadmap.
 
-**RRF for fusion.** Reciprocal Rank Fusion combines the three retrievers using
-only rank positions, avoiding fragile score normalization across incomparable
-scales (cosine similarity vs. BM25 vs. graph hop weights).
+## Acknowledgements
 
-**Local-first models with optional LLM.** Default embeddings/answers run locally
-and free; an LLM is opt-in via `.env`. The extractive fallback copies evidence
-sentences verbatim, so the app stays grounded — and demoable — even with no key.
+Source material: *NCERT Class 12 Physics, Part 1* (National Council of Educational Research and
+Training). This project is for educational and research use.
 
-**Page-accurate chunking.** Chunks never cross a page or section boundary, which
-makes citations exact at the cost of some short chunks; a small-fragment merge
-step limits fragmentation.
+## License
 
-**Heuristic graph.** Concepts are derived from section titles and concept
-mentions are exact phrase matches — precise and explainable, though not
-exhaustive (see limitations).
-
----
-
-## Failure modes
-
-- **Refusal calibration.** Out-of-domain queries that share incidental vocabulary
-  with physics (e.g. "boiling **point** of water") can pass the lexical clause;
-  the ratio threshold and the vector floor mitigate this but it is not perfect.
-- **Formula fidelity.** Equations are extracted as text; symbols, superscripts,
-  and layout can be garbled by PDF extraction, so formula snippets are best-effort
-  evidence rather than typeset math.
-- **Graph recall.** Title-derived concepts miss synonyms and cross-chapter links,
-  so graph expansion helps precision more than recall.
-- **Chunk-boundary context loss.** A fact split across a page boundary may be
-  partially retrieved despite overlap.
-- **Latency / cost.** First run pays a one-time index-build and model-download
-  cost; LLM generation adds network latency and per-token cost when enabled.
-
-See [`reports/limitations_and_improvements.md`](reports/limitations_and_improvements.md)
-for the full analysis and improvement plan.
+Released under the MIT License.
