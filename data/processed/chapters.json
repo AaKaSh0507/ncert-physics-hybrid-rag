@@ -1,0 +1,657 @@
+{
+  "chapters": {
+    "1": {
+      "number": 1,
+      "title": "Electric Charges and Fields",
+      "start_pdf_page": 5,
+      "sections": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.12",
+        "1.13",
+        "1.14",
+        "1.15"
+      ]
+    },
+    "2": {
+      "number": 2,
+      "title": "Electrostatic Potential and Capacitance",
+      "start_pdf_page": 55,
+      "sections": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9",
+        "2.10",
+        "2.11",
+        "2.12",
+        "2.13",
+        "2.14",
+        "2.15",
+        "2.16"
+      ]
+    },
+    "3": {
+      "number": 3,
+      "title": "Current Electricity",
+      "start_pdf_page": 97,
+      "sections": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.9",
+        "3.10",
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15",
+        "3.16"
+      ]
+    },
+    "4": {
+      "number": 4,
+      "title": "Moving Charges and Magnetism",
+      "start_pdf_page": 136,
+      "sections": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "4.10",
+        "4.11"
+      ]
+    },
+    "5": {
+      "number": 5,
+      "title": "Magnetism and Matter",
+      "start_pdf_page": 177,
+      "sections": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ]
+    },
+    "6": {
+      "number": 6,
+      "title": "Electromagnetic Induction",
+      "start_pdf_page": 208,
+      "sections": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8",
+        "6.9",
+        "6.10"
+      ]
+    },
+    "7": {
+      "number": 7,
+      "title": "Alternating Current",
+      "start_pdf_page": 237,
+      "sections": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7",
+        "7.8",
+        "7.9"
+      ]
+    },
+    "8": {
+      "number": 8,
+      "title": "Electromagnetic Waves",
+      "start_pdf_page": 273,
+      "sections": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "section_number": "1.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 1,
+      "pdf_page": 5
+    },
+    {
+      "section_number": "1.2",
+      "section_title": "ELECTRIC CHARGE",
+      "chapter_number": 1,
+      "pdf_page": 5
+    },
+    {
+      "section_number": "1.3",
+      "section_title": "CONDUCTORS AND INSULATORS",
+      "chapter_number": 1,
+      "pdf_page": 9
+    },
+    {
+      "section_number": "1.4",
+      "section_title": "CHARGING BY INDUCTION",
+      "chapter_number": 1,
+      "pdf_page": 10
+    },
+    {
+      "section_number": "1.5",
+      "section_title": "BASIC PROPERTIES OF ELECTRIC CHARGE",
+      "chapter_number": 1,
+      "pdf_page": 12
+    },
+    {
+      "section_number": "1.6",
+      "section_title": "COULOMB’S LAW",
+      "chapter_number": 1,
+      "pdf_page": 14
+    },
+    {
+      "section_number": "1.7",
+      "section_title": "FORCES BETWEEN MULTIPLE CHARGES",
+      "chapter_number": 1,
+      "pdf_page": 19
+    },
+    {
+      "section_number": "1.8",
+      "section_title": "ELECTRIC FIELD",
+      "chapter_number": 1,
+      "pdf_page": 22
+    },
+    {
+      "section_number": "1.9",
+      "section_title": "ELECTRIC FIELD LINES",
+      "chapter_number": 1,
+      "pdf_page": 27
+    },
+    {
+      "section_number": "1.10",
+      "section_title": "ELECTRIC FLUX",
+      "chapter_number": 1,
+      "pdf_page": 29
+    },
+    {
+      "section_number": "1.11",
+      "section_title": "ELECTRIC DIPOLE",
+      "chapter_number": 1,
+      "pdf_page": 31
+    },
+    {
+      "section_number": "1.12",
+      "section_title": "DIPOLE IN A UNIFORM EXTERNAL FIELD",
+      "chapter_number": 1,
+      "pdf_page": 35
+    },
+    {
+      "section_number": "1.13",
+      "section_title": "CONTINUOUS CHARGE DISTRIBUTION",
+      "chapter_number": 1,
+      "pdf_page": 36
+    },
+    {
+      "section_number": "1.14",
+      "section_title": "GAUSS’S LAW",
+      "chapter_number": 1,
+      "pdf_page": 37
+    },
+    {
+      "section_number": "1.15",
+      "section_title": "APPLICATIONS OF GAUSS’S LAW",
+      "chapter_number": 1,
+      "pdf_page": 41
+    },
+    {
+      "section_number": "2.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 2,
+      "pdf_page": 55
+    },
+    {
+      "section_number": "2.2",
+      "section_title": "ELECTROSTATIC POTENTIAL",
+      "chapter_number": 2,
+      "pdf_page": 57
+    },
+    {
+      "section_number": "2.3",
+      "section_title": "POTENTIAL DUE TO A POINT CHARGE",
+      "chapter_number": 2,
+      "pdf_page": 58
+    },
+    {
+      "section_number": "2.4",
+      "section_title": "POTENTIAL DUE TO AN ELECTRIC DIPOLE",
+      "chapter_number": 2,
+      "pdf_page": 59
+    },
+    {
+      "section_number": "2.5",
+      "section_title": "POTENTIAL DUE TO A SYSTEM OF CHARGES",
+      "chapter_number": 2,
+      "pdf_page": 61
+    },
+    {
+      "section_number": "2.6",
+      "section_title": "EQUIPOTENTIAL SURFACES",
+      "chapter_number": 2,
+      "pdf_page": 64
+    },
+    {
+      "section_number": "2.7",
+      "section_title": "POTENTIAL ENERGY OF A SYSTEM OF CHARGES",
+      "chapter_number": 2,
+      "pdf_page": 65
+    },
+    {
+      "section_number": "2.8",
+      "section_title": "POTENTIAL ENERGY IN AN EXTERNAL FIELD",
+      "chapter_number": 2,
+      "pdf_page": 68
+    },
+    {
+      "section_number": "2.9",
+      "section_title": "ELECTROSTATICS OF CONDUCTORS",
+      "chapter_number": 2,
+      "pdf_page": 71
+    },
+    {
+      "section_number": "2.10",
+      "section_title": "DIELECTRICS AND POLARISATION",
+      "chapter_number": 2,
+      "pdf_page": 75
+    },
+    {
+      "section_number": "2.11",
+      "section_title": "CAPACITORS AND CAPACITANCE",
+      "chapter_number": 2,
+      "pdf_page": 77
+    },
+    {
+      "section_number": "2.12",
+      "section_title": "THE PARALLEL PLATE CAPACITOR",
+      "chapter_number": 2,
+      "pdf_page": 78
+    },
+    {
+      "section_number": "2.13",
+      "section_title": "EFFECT OF DIELECTRIC ON CAPACITANCE",
+      "chapter_number": 2,
+      "pdf_page": 79
+    },
+    {
+      "section_number": "2.14",
+      "section_title": "COMBINATION OF CAPACITORS",
+      "chapter_number": 2,
+      "pdf_page": 82
+    },
+    {
+      "section_number": "2.15",
+      "section_title": "ENERGY STORED IN A CAPACITOR",
+      "chapter_number": 2,
+      "pdf_page": 84
+    },
+    {
+      "section_number": "2.16",
+      "section_title": "VAN DE GRAAFF GENERATOR",
+      "chapter_number": 2,
+      "pdf_page": 87
+    },
+    {
+      "section_number": "3.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 3,
+      "pdf_page": 97
+    },
+    {
+      "section_number": "3.2",
+      "section_title": "ELECTRIC CURRENT",
+      "chapter_number": 3,
+      "pdf_page": 97
+    },
+    {
+      "section_number": "3.3",
+      "section_title": "ELECTRIC CURRENTS IN CONDUCTORS",
+      "chapter_number": 3,
+      "pdf_page": 98
+    },
+    {
+      "section_number": "3.4",
+      "section_title": "OHM’S LAW",
+      "chapter_number": 3,
+      "pdf_page": 99
+    },
+    {
+      "section_number": "3.5",
+      "section_title": "DRIFT OF ELECTRONS AND THE ORIGIN OF",
+      "chapter_number": 3,
+      "pdf_page": 101
+    },
+    {
+      "section_number": "3.6",
+      "section_title": "LIMITATIONS OF OHM’S LAW",
+      "chapter_number": 3,
+      "pdf_page": 105
+    },
+    {
+      "section_number": "3.7",
+      "section_title": "RESISTIVITY OF VARIOUS MATERIALS",
+      "chapter_number": 3,
+      "pdf_page": 105
+    },
+    {
+      "section_number": "3.9",
+      "section_title": "ELECTRICAL ENERGY, POWER",
+      "chapter_number": 3,
+      "pdf_page": 109
+    },
+    {
+      "section_number": "3.10",
+      "section_title": "COMBINATION OF RESISTORS – SERIES AND",
+      "chapter_number": 3,
+      "pdf_page": 111
+    },
+    {
+      "section_number": "3.11",
+      "section_title": "CELLS, EMF, INTERNAL RESISTANCE",
+      "chapter_number": 3,
+      "pdf_page": 114
+    },
+    {
+      "section_number": "3.12",
+      "section_title": "CELLS IN SERIES AND IN PARALLEL",
+      "chapter_number": 3,
+      "pdf_page": 117
+    },
+    {
+      "section_number": "3.13",
+      "section_title": "KIRCHHOFF’S RULES",
+      "chapter_number": 3,
+      "pdf_page": 119
+    },
+    {
+      "section_number": "3.14",
+      "section_title": "WHEATSTONE BRIDGE",
+      "chapter_number": 3,
+      "pdf_page": 122
+    },
+    {
+      "section_number": "3.15",
+      "section_title": "METER BRIDGE",
+      "chapter_number": 3,
+      "pdf_page": 124
+    },
+    {
+      "section_number": "3.16",
+      "section_title": "POTENTIOMETER",
+      "chapter_number": 3,
+      "pdf_page": 126
+    },
+    {
+      "section_number": "4.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 4,
+      "pdf_page": 136
+    },
+    {
+      "section_number": "4.2",
+      "section_title": "MAGNETIC FORCE",
+      "chapter_number": 4,
+      "pdf_page": 137
+    },
+    {
+      "section_number": "4.3",
+      "section_title": "MOTION IN A MAGNETIC FIELD",
+      "chapter_number": 4,
+      "pdf_page": 141
+    },
+    {
+      "section_number": "4.6",
+      "section_title": "MAGNETIC FIELD ON THE AXIS OF A CIRCULAR",
+      "chapter_number": 4,
+      "pdf_page": 149
+    },
+    {
+      "section_number": "4.7",
+      "section_title": "AMPERE’S CIRCUITAL LAW",
+      "chapter_number": 4,
+      "pdf_page": 151
+    },
+    {
+      "section_number": "4.8",
+      "section_title": "THE SOLENOID AND THE TOROID",
+      "chapter_number": 4,
+      "pdf_page": 154
+    },
+    {
+      "section_number": "4.9",
+      "section_title": "FORCE BETWEEN TWO PARALLEL CURRENTS,",
+      "chapter_number": 4,
+      "pdf_page": 158
+    },
+    {
+      "section_number": "4.10",
+      "section_title": "TORQUE ON CURRENT LOOP, MAGNETIC DIPOLE",
+      "chapter_number": 4,
+      "pdf_page": 161
+    },
+    {
+      "section_number": "4.11",
+      "section_title": "THE MOVING COIL GALVANOMETER",
+      "chapter_number": 4,
+      "pdf_page": 167
+    },
+    {
+      "section_number": "5.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 5,
+      "pdf_page": 177
+    },
+    {
+      "section_number": "5.2",
+      "section_title": "THE BAR MAGNET",
+      "chapter_number": 5,
+      "pdf_page": 178
+    },
+    {
+      "section_number": "5.3",
+      "section_title": "MAGNETISM AND GAUSS’S LAW",
+      "chapter_number": 5,
+      "pdf_page": 185
+    },
+    {
+      "section_number": "5.4",
+      "section_title": "THE EARTH’S MAGNETISM",
+      "chapter_number": 5,
+      "pdf_page": 189
+    },
+    {
+      "section_number": "5.5",
+      "section_title": "MAGNETISATION AND MAGNETIC INTENSITY",
+      "chapter_number": 5,
+      "pdf_page": 193
+    },
+    {
+      "section_number": "5.6",
+      "section_title": "MAGNETIC PROPERTIES OF MATERIALS",
+      "chapter_number": 5,
+      "pdf_page": 195
+    },
+    {
+      "section_number": "5.7",
+      "section_title": "PERMANENT MAGNETS AND ELECTROMAGNETS",
+      "chapter_number": 5,
+      "pdf_page": 199
+    },
+    {
+      "section_number": "6.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 6,
+      "pdf_page": 208
+    },
+    {
+      "section_number": "6.2",
+      "section_title": "THE EXPERIMENTS OF FARADAY AND",
+      "chapter_number": 6,
+      "pdf_page": 209
+    },
+    {
+      "section_number": "6.3",
+      "section_title": "MAGNETIC FLUX",
+      "chapter_number": 6,
+      "pdf_page": 210
+    },
+    {
+      "section_number": "6.4",
+      "section_title": "FARADAY’S LAW OF INDUCTION",
+      "chapter_number": 6,
+      "pdf_page": 211
+    },
+    {
+      "section_number": "6.5",
+      "section_title": "LENZ’S LAW AND CONSERVATION OF ENERGY",
+      "chapter_number": 6,
+      "pdf_page": 214
+    },
+    {
+      "section_number": "6.6",
+      "section_title": "MOTIONAL ELECTROMOTIVE FORCE",
+      "chapter_number": 6,
+      "pdf_page": 216
+    },
+    {
+      "section_number": "6.7",
+      "section_title": "ENERGY CONSIDERATION: A QUANTITATIVE STUDY",
+      "chapter_number": 6,
+      "pdf_page": 219
+    },
+    {
+      "section_number": "6.8",
+      "section_title": "EDDY CURRENTS",
+      "chapter_number": 6,
+      "pdf_page": 222
+    },
+    {
+      "section_number": "6.9",
+      "section_title": "INDUCTANCE",
+      "chapter_number": 6,
+      "pdf_page": 223
+    },
+    {
+      "section_number": "6.10",
+      "section_title": "AC GENERATOR",
+      "chapter_number": 6,
+      "pdf_page": 228
+    },
+    {
+      "section_number": "7.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 7,
+      "pdf_page": 237
+    },
+    {
+      "section_number": "7.2",
+      "section_title": "AC VOLTAGE APPLIED TO A RESISTOR",
+      "chapter_number": 7,
+      "pdf_page": 238
+    },
+    {
+      "section_number": "7.3",
+      "section_title": "REPRESENTATION OF AC CURRENT AND VOLTAGE",
+      "chapter_number": 7,
+      "pdf_page": 241
+    },
+    {
+      "section_number": "7.4",
+      "section_title": "AC VOLTAGE APPLIED TO AN INDUCTOR",
+      "chapter_number": 7,
+      "pdf_page": 241
+    },
+    {
+      "section_number": "7.5",
+      "section_title": "AC VOLTAGE APPLIED TO A CAPACITOR",
+      "chapter_number": 7,
+      "pdf_page": 245
+    },
+    {
+      "section_number": "7.6",
+      "section_title": "AC VOLTAGE APPLIED TO A SERIES LCR CIRCUIT",
+      "chapter_number": 7,
+      "pdf_page": 248
+    },
+    {
+      "section_number": "7.7",
+      "section_title": "POWER IN AC CIRCUIT: THE POWER FACTOR",
+      "chapter_number": 7,
+      "pdf_page": 256
+    },
+    {
+      "section_number": "7.8",
+      "section_title": "LC OSCILLATIONS",
+      "chapter_number": 7,
+      "pdf_page": 259
+    },
+    {
+      "section_number": "7.9",
+      "section_title": "TRANSFORMERS",
+      "chapter_number": 7,
+      "pdf_page": 263
+    },
+    {
+      "section_number": "8.1",
+      "section_title": "INTRODUCTION",
+      "chapter_number": 8,
+      "pdf_page": 273
+    },
+    {
+      "section_number": "8.2",
+      "section_title": "DISPLACEMENT CURRENT",
+      "chapter_number": 8,
+      "pdf_page": 274
+    },
+    {
+      "section_number": "8.3",
+      "section_title": "ELECTROMAGNETIC WAVES",
+      "chapter_number": 8,
+      "pdf_page": 278
+    },
+    {
+      "section_number": "8.4",
+      "section_title": "ELECTROMAGNETIC SPECTRUM",
+      "chapter_number": 8,
+      "pdf_page": 284
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "description": "Evaluation set for the NCERT Class 12 Physics (Part 1) Hybrid RAG app. Each question lists its category and the expected grounding (chapter/section and approximate page). 'unsupported' questions must return the exact refusal string.",
+  "refusal_string": "This information is not available in the source document.",
+  "questions": [
+    {
+      "id": "fact-01",
+      "category": "factual",
+      "question": "State Coulomb's law for the force between two point charges.",
+      "expect_supported": true,
+      "expected_sections": ["1.6"],
+      "expected_pages": [14, 15, 16],
+      "notes": "Definition of the electrostatic force law."
+    },
+    {
+      "id": "fact-02",
+      "category": "factual",
+      "question": "What is Gauss's law?",
+      "expect_supported": true,
+      "expected_sections": ["1.14"],
+      "expected_pages": [37, 38],
+      "notes": "Total flux through a closed surface equals enclosed charge / epsilon0."
+    },
+    {
+      "id": "fact-03",
+      "category": "factual",
+      "question": "What is a bar magnet and what are its poles?",
+      "expect_supported": true,
+      "expected_sections": ["5.2"],
+      "expected_pages": [178, 179],
+      "notes": "Chapter 5, Magnetism and Matter."
+    },
+    {
+      "id": "concept-01",
+      "category": "conceptual",
+      "question": "Explain the phenomenon of electromagnetic induction and Faraday's experiments.",
+      "expect_supported": true,
+      "expected_sections": ["6.2"],
+      "expected_pages": [209, 210, 211],
+      "notes": "Chapter 6 conceptual understanding."
+    },
+    {
+      "id": "concept-02",
+      "category": "conceptual",
+      "question": "Why do electrons drift in a conductor when a potential difference is applied?",
+      "expect_supported": true,
+      "expected_sections": ["3.5"],
+      "expected_pages": [101, 102],
+      "notes": "Drift of electrons and origin of resistivity."
+    },
+    {
+      "id": "concept-03",
+      "category": "conceptual",
+      "question": "What is displacement current and why did Maxwell introduce it?",
+      "expect_supported": true,
+      "expected_sections": ["8.2"],
+      "expected_pages": [274, 275],
+      "notes": "Chapter 8, Electromagnetic Waves."
+    },
+    {
+      "id": "formula-01",
+      "category": "formula",
+      "question": "Give the formula for the capacitance of a parallel plate capacitor.",
+      "expect_supported": true,
+      "expected_sections": ["2.12"],
+      "expected_pages": [78, 79],
+      "notes": "C = epsilon0 * A / d."
+    },
+    {
+      "id": "formula-02",
+      "category": "formula",
+      "question": "What is the electric potential due to an electric dipole?",
+      "expect_supported": true,
+      "expected_sections": ["2.4"],
+      "expected_pages": [59, 60],
+      "notes": "Potential of a dipole along axial/equatorial directions."
+    },
+    {
+      "id": "formula-03",
+      "category": "formula",
+      "question": "Write the expression for impedance of a series LCR circuit.",
+      "expect_supported": true,
+      "expected_sections": ["7.6"],
+      "expected_pages": [248, 249, 250],
+      "notes": "Z = sqrt(R^2 + (XL - XC)^2)."
+    },
+    {
+      "id": "compare-01",
+      "category": "comparison",
+      "question": "What is the difference between conductors and insulators?",
+      "expect_supported": true,
+      "expected_sections": ["1.3"],
+      "expected_pages": [9, 10],
+      "notes": "Free charges vs bound charges."
+    },
+    {
+      "id": "compare-02",
+      "category": "comparison",
+      "question": "Compare the resistivity of metals, alloys and semiconductors.",
+      "expect_supported": true,
+      "expected_sections": ["3.7"],
+      "expected_pages": [105, 106],
+      "notes": "Temperature dependence and magnitude differences."
+    },
+    {
+      "id": "unsupported-01",
+      "category": "unsupported",
+      "question": "Who won the 1998 cricket world cup?",
+      "expect_supported": false,
+      "expected_sections": [],
+      "expected_pages": [],
+      "notes": "Out of document; must return the refusal string."
+    },
+    {
+      "id": "unsupported-02",
+      "category": "unsupported",
+      "question": "What is the boiling point of water at sea level?",
+      "expect_supported": false,
+      "expected_sections": [],
+      "expected_pages": [],
+      "notes": "General knowledge, not covered in this Physics Part 1 PDF."
+    },
+    {
+      "id": "unsupported-03",
+      "category": "unsupported",
+      "question": "Explain the rules of the game of chess.",
+      "expect_supported": false,
+      "expected_sections": [],
+      "expected_pages": [],
+      "notes": "Clearly out of domain; must refuse."
+    }
+  ]
+}

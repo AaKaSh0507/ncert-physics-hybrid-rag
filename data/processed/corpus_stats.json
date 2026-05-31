@@ -1,0 +1,27 @@
+{
+  "content_pages": 287,
+  "page_range": [
+    5,
+    291
+  ],
+  "chapters": 8,
+  "sections": 85,
+  "chunks": 772,
+  "chunks_per_chapter": {
+    "1": 139,
+    "2": 118,
+    "3": 101,
+    "4": 117,
+    "5": 84,
+    "6": 72,
+    "7": 89,
+    "8": 52
+  },
+  "words_per_chunk": {
+    "min": 25,
+    "max": 220,
+    "avg": 179.0
+  },
+  "chunks_with_formulas": 558,
+  "chunks_with_tables": 18
+}

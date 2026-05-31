@@ -1,0 +1,6 @@
+{
+  // Point VSCode's Python extension at the project virtualenv so it resolves
+  // imports (numpy, chromadb, sentence-transformers, ...) from .venv instead of
+  // the system interpreter. Relative path so it works for any checkout location.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+}

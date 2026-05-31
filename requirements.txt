@@ -1,0 +1,24 @@
+# Core ingestion
+PyMuPDF==1.24.10          # PDF parsing, page-aware text extraction
+python-dotenv==1.0.1      # load configuration from .env
+numpy==1.26.4
+tqdm==4.66.5              # progress bars / clean ingestion logs
+
+# Vector DB + embeddings (used from Phase 2 onward)
+chromadb==0.5.5
+posthog==3.7.0           # pin: chromadb 0.5.5 only declares posthog>=2.4.0, but
+                         # posthog 7.x changed capture() and spams telemetry errors
+sentence-transformers==3.0.1
+
+# Keyword search
+rank-bm25==0.2.2
+
+# Graph store
+networkx==3.3
+
+# LLM (OpenAI-compatible, configurable via .env; used from Phase 3 onward)
+openai==1.59.9           # >=1.55 needed for httpx 0.28 compatibility (avoids the
+                         # 'proxies' TypeError when chromadb pulls httpx 0.28.x)
+
+# Live demo UI (Phase 4)
+streamlit==1.38.0
